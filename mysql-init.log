@@ -1,0 +1,64 @@
+task-app-mysql  | 2026-12-13T06:28:11.344593286Z 2026-12-13 06:28:11+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.13.1-1.el9 started.
+task-app-mysql  | 2026-12-13T06:28:11.708457630Z 2026-12-13 06:28:11+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+task-app-mysql  | 2026-12-13T06:28:11.724385065Z 2026-12-13 06:28:11+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.13.1-1.el9 started.
+task-app-mysql  | 2026-12-13T06:28:11.894212026Z '/var/lib/mysql/mysql.sock' -> '/var/run/mysqld/mysqld.sock'
+task-app-mysql  | 2026-12-13T06:28:12.879957532Z 2026-12-13T06:28:11.907577Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+task-app-mysql  | 2026-12-13T06:28:12.880203400Z 2026-12-13T06:28:12.876426Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.4.13) starting as process 1
+task-app-mysql  | 2026-12-13T06:28:12.880510849Z 2026-12-13T06:28:12.876429Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.1'
+task-app-mysql  | 2026-12-13T06:28:12.895225623Z 2026-12-13T06:28:12.894994Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+task-app-mysql  | 2026-12-13T06:28:13.426626041Z 2026-12-13T06:28:13.426270Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+task-app-mysql  | 2026-12-13T06:28:13.727010112Z 2026-12-13T06:28:13.726638Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+task-app-mysql  | 2026-12-13T06:28:13.727037329Z 2026-12-13T06:28:13.726690Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+task-app-mysql  | 2026-12-13T06:28:13.736519232Z 2026-12-13T06:28:13.736273Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+task-app-mysql  | 2026-12-13T06:28:13.772654475Z 2026-12-13T06:28:13.772422Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+task-app-mysql  | 2026-12-13T06:28:13.773029370Z 2026-12-13T06:28:13.772699Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.4.13'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
+task-app-mysql  | 2026-12-13T06:34:23.606190515Z 2026-12-13T06:34:23.604895Z 0 [System] [MY-013172] [Server] Received SHUTDOWN from user <via user signal>. Shutting down mysqld (Version: 8.4.13).
+task-app-mysql  | 2026-12-13T06:34:24.513723378Z 2026-12-13T06:34:24.513255Z 0 [System] [MY-010910] [Server] /usr/sbin/mysqld: Shutdown complete (mysqld 8.4.13)  MySQL Community Server - GPL.
+task-app-mysql  | 2026-12-13T06:34:24.513766174Z 2026-12-13T06:34:24.513312Z 0 [System] [MY-015016] [Server] MySQL Server - end.
+task-app-mysql  | 2026-12-13T06:36:11.164597093Z 2026-12-13 06:36:11+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.13.1-1.el9 started.
+task-app-mysql  | 2026-12-13T06:36:11.559045730Z 2026-12-13 06:36:11+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+task-app-mysql  | 2026-12-13T06:36:11.572051800Z 2026-12-13 06:36:11+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.13.1-1.el9 started.
+task-app-mysql  | 2026-12-13T06:36:11.766863718Z '/var/lib/mysql/mysql.sock' -> '/var/run/mysqld/mysqld.sock'
+task-app-mysql  | 2026-12-13T06:36:12.042875715Z 2026-12-13T06:36:11.775059Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+task-app-mysql  | 2026-12-13T06:36:12.042894043Z 2026-12-13T06:36:12.037673Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.4.13) starting as process 1
+task-app-mysql  | 2026-12-13T06:36:12.042896150Z 2026-12-13T06:36:12.037676Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.1'
+task-app-mysql  | 2026-12-13T06:36:12.052167742Z 2026-12-13T06:36:12.052011Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+task-app-mysql  | 2026-12-13T06:36:12.388462539Z 2026-12-13T06:36:12.388027Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+task-app-mysql  | 2026-12-13T06:36:12.755726788Z 2026-12-13T06:36:12.754953Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+task-app-mysql  | 2026-12-13T06:36:12.755776182Z 2026-12-13T06:36:12.755086Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+task-app-mysql  | 2026-12-13T06:36:12.766505202Z 2026-12-13T06:36:12.765999Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+task-app-mysql  | 2026-12-13T06:36:12.837626990Z 2026-12-13T06:36:12.837334Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+task-app-mysql  | 2026-12-13T06:36:12.837668961Z 2026-12-13T06:36:12.837513Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.4.13'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
+task-app-mysql  | 2026-12-13T06:46:06.833172779Z 2026-12-13 06:46:06+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.13.1-1.el9 started.
+task-app-mysql  | 2026-12-13T06:46:07.318516979Z 2026-12-13 06:46:07+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+task-app-mysql  | 2026-12-13T06:46:07.336761379Z 2026-12-13 06:46:07+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.13.1-1.el9 started.
+task-app-mysql  | 2026-12-13T06:46:07.543999279Z '/var/lib/mysql/mysql.sock' -> '/var/run/mysqld/mysqld.sock'
+task-app-mysql  | 2026-12-13T06:46:07.850127479Z 2026-12-13T06:46:07.558342Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+task-app-mysql  | 2026-12-13T06:46:07.850146579Z 2026-12-13T06:46:07.845013Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.4.13) starting as process 1
+task-app-mysql  | 2026-12-13T06:46:07.850148879Z 2026-12-13T06:46:07.845019Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.1'
+task-app-mysql  | 2026-12-13T06:46:07.868693779Z 2026-12-13T06:46:07.868454Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+task-app-mysql  | 2026-12-13T06:46:08.677392079Z 2026-12-13T06:46:08.677128Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+task-app-mysql  | 2026-12-13T06:46:08.888414779Z 2026-12-13T06:46:08.888105Z 0 [System] [MY-010229] [Server] Starting XA crash recovery...
+task-app-mysql  | 2026-12-13T06:46:08.910285279Z 2026-12-13T06:46:08.909969Z 0 [System] [MY-010232] [Server] XA crash recovery finished.
+task-app-mysql  | 2026-12-13T06:46:09.005414079Z 2026-12-13T06:46:09.005152Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+task-app-mysql  | 2026-12-13T06:46:09.005438779Z 2026-12-13T06:46:09.005202Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+task-app-mysql  | 2026-12-13T06:46:09.009041079Z 2026-12-13T06:46:09.008799Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+task-app-mysql  | 2026-12-13T06:46:09.042990179Z 2026-12-13T06:46:09.042624Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+task-app-mysql  | 2026-12-13T06:46:09.043024179Z 2026-12-13T06:46:09.042826Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.4.13'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
+task-app-mysql  | 2026-12-13T06:55:30.035389550Z 2026-12-13T06:55:30.021093Z 0 [System] [MY-013172] [Server] Received SHUTDOWN from user <via user signal>. Shutting down mysqld (Version: 8.4.13).
+task-app-mysql  | 2026-12-13T06:55:31.396183553Z 2026-12-13T06:55:31.395662Z 0 [System] [MY-010910] [Server] /usr/sbin/mysqld: Shutdown complete (mysqld 8.4.13)  MySQL Community Server - GPL.
+task-app-mysql  | 2026-12-13T06:55:31.396235144Z 2026-12-13T06:55:31.395741Z 0 [System] [MY-015016] [Server] MySQL Server - end.
+task-app-mysql  | 2026-12-13T06:55:42.880937563Z 2026-12-13 06:55:42+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.13.1-1.el9 started.
+task-app-mysql  | 2026-12-13T06:55:43.158664775Z 2026-12-13 06:55:43+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+task-app-mysql  | 2026-12-13T06:55:43.175238564Z 2026-12-13 06:55:43+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.13.1-1.el9 started.
+task-app-mysql  | 2026-12-13T06:55:43.367701745Z '/var/lib/mysql/mysql.sock' -> '/var/run/mysqld/mysqld.sock'
+task-app-mysql  | 2026-12-13T06:55:43.690955149Z 2026-12-13T06:55:43.377961Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+task-app-mysql  | 2026-12-13T06:55:43.690970085Z 2026-12-13T06:55:43.688681Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.4.13) starting as process 1
+task-app-mysql  | 2026-12-13T06:55:43.690972010Z 2026-12-13T06:55:43.688684Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.1'
+task-app-mysql  | 2026-12-13T06:55:43.702240181Z 2026-12-13T06:55:43.698237Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+task-app-mysql  | 2026-12-13T06:55:44.014707417Z 2026-12-13T06:55:44.014533Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+task-app-mysql  | 2026-12-13T06:55:44.407663636Z 2026-12-13T06:55:44.407287Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+task-app-mysql  | 2026-12-13T06:55:44.407703314Z 2026-12-13T06:55:44.407379Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+task-app-mysql  | 2026-12-13T06:55:44.413513845Z 2026-12-13T06:55:44.412995Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+task-app-mysql  | 2026-12-13T06:55:44.470424220Z 2026-12-13T06:55:44.469857Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+task-app-mysql  | 2026-12-13T06:55:44.471064112Z 2026-12-13T06:55:44.470662Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.4.13'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
