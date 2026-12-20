@@ -1,11 +1,10 @@
-import Link from "next/link";
+import { useRouter } from "next/router";
 
-function home() {
+export default function Home() {
+  const router = useRouter();
   return (
-    <div>
-      <link href={"/dashboard/tasklist"}>全て見る</link>
-    </div>
+    <button onClick={() => router.push("/tasklist")}>
+      全て見る
+    </button>
   );
 }
-
-export default home;

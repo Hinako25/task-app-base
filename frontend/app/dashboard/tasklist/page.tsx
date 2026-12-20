@@ -1,48 +1,70 @@
-import AcmeLogo from '@/app/ui/acme-logo';
-import { ArrowRightIcon } from '@heroicons/react/24/outline';
-import Link from 'next/link';
-import styles from '@/app/ui/home.module.css';
-import Image from 'next/image';
+import Link from "next/link";
 
+// ① タスクの型を定義
+type Task = {
+    id: number;
+    title: string;
+    dueDate: string;
+    durationMinutes: number;
+    completed: boolean;
+};
 
-export default function Page() {
+async function getTasks(): Promise<Task[]> {
+
+    const response = await fetch(
+        "http://localhost:8080/api/tasks",
+        {
+            cache: "no-store"
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("タスクの取得に失敗しました");
+    }
+
+    const data: Task[] = await response.json();
+
+    return data;
+}
+
+export default async function TasklistPage() {
+  const tasks = await getTasks();
   return (
     <main className="flex min-h-screen flex-col p-6">
-      <div>
         <div>
-            <p className='font-sans text-2xl text-blue-400'>タスク一覧</p>
-            <p className='font-normal text-sm'>全てのタスクを確認し、進捗を管理しましょう</p>
-        </div>
-        <div className='W-3/5 m-8 border-gary-200 rounded-xl shadow-xl'>
-           <div>
-             <p className='font-normal text-sm mx-2'>{}件のタスク</p>
-           </div>
-           <div className='m-2'>
-                <div className='grid grid-cols-3 border-gary-200 rounded-xl'>
-                    <label htmlFor="">
-                        <input type="checkbox" name='agree'value="complete" />
-                    </label>
-                    <button className='mx-2'>
-                        <span>2/14</span>
-                        <span>書類の作成をする</span>
-                        <span className='mx-4'>30分</span>
-                    </button>
-                    <form action="" >
-                        <button type='submit'>詳細</button>
-                    </form>
+            <div>
+                <p className='font-sans text-2xl text-blue-400'>タスク一覧</p>
+                <p className='font-normal text-sm'>全てのタスクを確認し、進捗を管理しましょう</p>
+            </div>
+            <div className='W-3/5 m-8 border-gary-200 rounded-xl shadow-xl'>
+                <div className='m-2'>
+                    <div className='grid grid-cols-3 border-gary-200 rounded-xl'>
+                            <label htmlFor="">
+                                <input type="checkbox" name='agree'value="complete" />
+                            </label>
+                            <div>
+                                <button className='mx-2'>
+                                    {tasks.map((task) => (
+                                        <div key={task.id}>
+                                            <span>{task.dueDate}</span>
+                                            <span>{task.title}</span>
+                                            <span>{task.durationMinutes}分</span>
+                                        </div>
+                                    ))}
+                                </button>
+                            </div>
+                            <div>
+                                <Link
+                                    href="/dashboard/tasklist/tasklistdetails"
+                                    className="text-blue-400 text-sm"
+                                >
+                                    詳細
+                                </Link>
+                           </div>
+                     </div>
                 </div>
             </div>
-            <div className='border-gray-200 m-3'>
-                <div>
-                    <details>
-                    <summary >
-                        +タスクを作る
-                    </summary>
-                    </details>
-                </div>
-            </div>
         </div>
-      </div>
     </main>
   );
 }

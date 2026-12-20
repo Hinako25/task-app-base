@@ -1,9 +1,4 @@
-import AcmeLogo from '@/app/ui/acme-logo';
-import { ArrowRightIcon } from '@heroicons/react/24/outline';
-import Link from 'next/link';
-import styles from '@/app/ui/home.module.css';
-import Image from 'next/image';
-
+import Link from "next/link";
 
 export default function Page() {
   return (
@@ -12,20 +7,15 @@ export default function Page() {
         <div>
             <p className='font-sans text-2xl text-blue-400'>直近のタスク</p>
             <p className='font-normal text-sm'>期限の近いものを確認し、タスクをこなしましょう。</p>
-            <div>
-                <input type="text" />
-                <button>
-                    <span>
-                        <link rel="stylesheet" href="" />
-                        全て見る
-                        <img src="" alt="" />
-                    </span>
-                </button>
-            </div>
         </div>
         <div className='W-3/5 m-8 border-gary-200 rounded-xl shadow-xl'>
-           <div>
-             <p className='font-normal text-sm mx-2'>{}件のタスク</p>
+           <div className='grid grid-cols-2'>
+            <Link
+                href="/dashboard/tasklist"
+                className="text-blue-400 text-sm"
+             >
+               全て見る
+            </Link>
            </div>
            <div className='m-2'>
                 <div className='grid grid-cols-3 border-gary-200 rounded-xl'>
