@@ -1,6 +1,37 @@
 import Link from "next/link";
+import TaskCheckbox from "./tasklist/TaskCheckbox";
 
-export default function Page() {
+// ① タスクの型を定義
+type Task = {
+    id: number;
+    title: string;
+    dueDate: string;
+    durationMinutes: number;
+    completed: boolean;
+    taskDetailsLink : string;
+};
+
+async function getTasks(): Promise<Task[]> {
+
+    const response = await fetch(
+        "http://localhost:8080/api/tasks",
+        {
+            cache: "no-store"
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("タスクの取得に失敗しました");
+    }
+
+    const data: Task[] = await response.json();
+
+    return data;
+}
+
+export default async function Page() {
+  const tasks = await getTasks();
+
   return (
     <main className="flex min-h-screen flex-col p-6">
       <div>
@@ -8,7 +39,7 @@ export default function Page() {
             <p className='font-sans text-2xl text-blue-400'>直近のタスク</p>
             <p className='font-normal text-sm'>期限の近いものを確認し、タスクをこなしましょう。</p>
         </div>
-        <div className='W-3/5 m-8 border-gary-200 rounded-xl shadow-xl'>
+        <div className='w-3/5 m-8 p-2 bg-violet-100 border-gray-200 rounded-xl shadow-xl'>
            <div className='grid grid-cols-2'>
             <Link
                 href="/dashboard/tasklist"
@@ -18,24 +49,19 @@ export default function Page() {
             </Link>
            </div>
            <div className='m-2'>
-                <div className='grid grid-cols-3 border-gary-200 rounded-xl'>
-                    <label htmlFor="">
-                        <input type="checkbox" name='agree'value="complete" />
-                    </label>
-                    <button className='mx-2'>
-                        <span>2/14</span>
-                        <span>書類の作成をする</span>
-                        <span className='mx-4'>30分</span>
-                    </button>
-                </div>
-            </div>
-            <div className='border-gray-200 m-3'>
-                <div>
-                    <details>
-                    <summary >
-                        +タスクを作る
-                    </summary>
-                    </details>
+                <div className='border-gary-200 rounded-xl'>
+                    <div className="border-y-gray-200">
+                        {tasks.map((task) => (
+                            <div key={task.id} className="grid grid-cols-4">
+                                <label>
+                                    <TaskCheckbox completed={task.completed} />
+                                </label>
+                                <span>{task.dueDate}</span>
+                                <span>{task.title}</span>
+                                <span>{task.durationMinutes}分</span>
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
         </div>

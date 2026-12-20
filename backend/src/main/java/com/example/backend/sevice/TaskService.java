@@ -21,7 +21,8 @@ public class TaskService {
             "書類の作成をする",
             LocalDate.of(2027, 2, 14),
             30,
-            false
+            false,
+            "/dashboard/tasklist/tasklistDetails"
         ));
 
         tasks.add(new Task(
@@ -29,7 +30,8 @@ public class TaskService {
             "ミスの確認",
             LocalDate.of(2027, 2, 15),
             60,
-            true
+            true,
+            "/dashboard/tasklist/tasklistDetails"
         ));
 
         tasks.add(new Task(
@@ -37,12 +39,23 @@ public class TaskService {
             "課題の提出",
             LocalDate.of(2027, 2, 16),
             45,
-            false
+            false,
+            "/dashboard/tasklist/tasklistDetails"
         ));
     }
 
     // 全てのタスクを取得するTask クラスのインスタンスを複数格納できるリストを作成しています。
     public List<Task> getAllTasks() {
         return tasks;
+    }
+    //ここのタスクを取得するTask。TasklistDetailsで使用
+    public Task getOnlyTask(int id) {
+        for(int i = 0; i < tasks.size() ; i++){
+            Task task = tasks.get(i);
+            if(task.getId()== id){
+                return task;
+            }
+        }
+        return null;
     }
 }

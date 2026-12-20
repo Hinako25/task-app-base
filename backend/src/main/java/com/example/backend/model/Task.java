@@ -9,6 +9,8 @@ public class Task {
     private LocalDate dueDate;
     private int durationMinutes;
     private boolean completed;
+    private String taskDetailsLink;
+
 
     // コンストラクタ
     public Task(
@@ -16,13 +18,15 @@ public class Task {
         String title,
         LocalDate dueDate,
         int durationMinutes,
-        boolean completed
+        boolean completed,
+        String taskDetailsLink
     ) {
         this.id = id;
         this.title = title;
         this.dueDate = dueDate;
         this.durationMinutes = durationMinutes;
         this.completed = completed;
+        this.taskDetailsLink = taskDetailsLink;
     }
 
     // Getter
@@ -42,7 +46,12 @@ public class Task {
         return durationMinutes;
     }
 
-    public boolean isCompleted() {
+    public boolean setCompleted(boolean completed) {
+        this.completed = completed;
         return completed;
+    }
+
+    public String getTaskDetailsLink(){
+        return taskDetailsLink;
     }
 }
