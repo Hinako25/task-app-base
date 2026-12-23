@@ -44,7 +44,7 @@ export default async function TaskListDetailsPage({params}: {params: Promise<{ i
     <main className="flex min-h-screen flex-col p-6">
       <div>
         <Link
-            href="/dashboard/tasklist/"
+            href="/home/tasklist/"
             className="text-violet-400 text-sm hover:bg-violet-200"
           >
             ←タスク一覧に戻る

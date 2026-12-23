@@ -59,7 +59,7 @@ export default async function TasklistPage() {
                         </div>
                     ))}
                     <Link
-                        href="/dashboard/tasklist/tasklistDetails/form"
+                        href="/home/tasklist/tasklistDetails/form"
                         className="text-blue-400 text-sm"
                     >
                       タスクの追加

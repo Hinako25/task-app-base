@@ -1,93 +1,110 @@
 package com.example.backend.service;
 
-import com.example.backend.model.Task;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.example.backend.repository.Task;
 import com.example.backend.repository.TaskRepository;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class TaskService {
 
-    // メモリ上にタスク一覧を定義
-    private final List<Task> tasks = new ArrayList<>();
-    // メモリ上に新規タスク用のレポジトリを定義
     private final TaskRepository taskRepository;
 
     // コンストラクタ
     public TaskService(TaskRepository taskRepository) {
-
-        tasks.add(new Task(
-            1,
-            "書類の作成をする",
-            LocalDate.of(2027, 2, 14),
-            30,
-            false,
-            "/dashboard/tasklist/tasklistDetails"
-        ));
-
-        tasks.add(new Task(
-            2,
-            "ミスの確認",
-            LocalDate.of(2027, 2, 15),
-            60,
-            true,
-            "/dashboard/tasklist/tasklistDetails"
-        ));
-
-        tasks.add(new Task(
-            3,
-            "課題の提出",
-            LocalDate.of(2027, 2, 16),
-            45,
-            false,
-            "/dashboard/tasklist/tasklistDetails"
-        ));
-    }
-    //こんすとらくた
-    public TaskService(TaskRepository taskRepository) {
         this.taskRepository = taskRepository;
     }
 
-    public insertTask(Task task) {
+    // CREATE：新規タスクの作成
+    public Task createTask(Task task) {
 
-     // 期限の入力確認
+        // 期限の入力確認
         if (task.getDueDate() == null) {
             throw new IllegalArgumentException(
                 "期限を入力してください"
             );
         }
 
-     //過去の日付は入力しない
-     if(task.getDueDate().isBefore(LocalDate.now())){
-        //例外や原因を書き足す
-        throw new IllegalArgumentException(
-            "過去の日付は登録できません"
-        );
-     }
-
-     //新規タスクを跳ね飛ばす
-     task.setCompleted(false);
-
-     //戻り値の型を一致させるため、preparedStatement.excuseUpdateを使用
-     return preparedStatement.excuseUpdate();
-    }
-
-    // 全てのタスクを取得するTask クラスのインスタンスを複数格納できるリストを作成しています。
-    public List<Task> getAllTasks() {
-        return tasks;
-    }
-    //ここのタスクを取得するTask。TasklistDetailsで使用
-    public Task getOnlyTask(int id) {
-        for(int i = 0; i < tasks.size() ; i++){
-            Task task = tasks.get(i);
-            if(task.getId()== id){
-                return task;
-            }
+        // 過去の日付を登録しない
+        if (task.getDueDate().isBefore(LocalDate.now())) {
+            throw new IllegalArgumentException(
+                "過去の日付は登録できません"
+            );
         }
-        return null;
+
+        // IDは自動採番
+        task.setId(0);
+
+        // 新規タスクは未完了
+        task.setCompleted(false);
+
+        return taskRepository.save(task);
+    }
+
+    // READ：全てのタスクを取得
+    public List<Task> getAllTasks() {
+        return taskRepository.findAll();
+    }
+
+    // READ：個別タスクを取得
+    public Task getOnlyTask(int id) {
+        return taskRepository.findById(id).orElse(null);
+    }
+
+    // UPDATE：既存タスクを更新
+    @Transactional
+    public Task updateTask(int id, Task updateTask) {
+
+        // 更新対象を取得
+        Task task = taskRepository.findById(id)
+            .orElseThrow(() ->
+                new IllegalArgumentException(
+                    "タスクが見つかりません"
+                )
+            );
+
+        // 更新する期限を確認
+        if (updateTask.getDueDate() == null) {
+            throw new IllegalArgumentException(
+                "期限を入力してください"
+            );
+        }
+
+        if (updateTask.getDueDate().isBefore(LocalDate.now())) {
+            throw new IllegalArgumentException(
+                "過去の日付は登録できません"
+            );
+        }
+
+        // 既存のタスクを書き換える
+        task.setTitle(updateTask.getTitle());
+        task.setDueDate(updateTask.getDueDate());
+        task.setDurationMinutes(
+            updateTask.getDurationMinutes()
+        );
+        task.setCompleted(updateTask.getCompleted());
+        task.setTaskDetailsLink(
+            updateTask.getTaskDetailsLink()
+        );
+
+        return taskRepository.save(task);
+    }
+
+    // DELETE：タスクを削除
+    @Transactional
+    public void deleteTask(int id) {
+
+        Task task = taskRepository.findById(id)
+            .orElseThrow(() ->
+                new IllegalArgumentException(
+                    "タスクが見つかりません"
+                )
+            );
+
+        taskRepository.delete(task);
     }
 }
-

@@ -1,0 +1,29 @@
+INSERT INTO tasks (
+    title,
+    due_date,
+    duration_minutes,
+    completed,
+    task_details_link
+)
+VALUES
+(
+    '書類の作成をする',
+    '2027-02-14',
+    30,
+    FALSE,
+    '/home/tasklist/tasklistDetails'
+),
+(
+    'ミスの確認',
+    '2027-02-15',
+    60,
+    TRUE,
+    '/home/tasklist/tasklistDetails'
+),
+(
+    '課題の提出',
+    '2027-02-16',
+    45,
+    FALSE,
+    '/home/tasklist/tasklistDetails'
+);

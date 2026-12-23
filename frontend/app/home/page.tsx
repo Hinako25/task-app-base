@@ -45,7 +45,7 @@ export default async function Page() {
         <div className='w-3/5 m-8 p-2 bg-violet-100 border-gray-200 rounded-xl shadow-xl'>
            <div className='grid grid-cols-2'>
             <motion.link
-                href="/dashboard/tasklist"
+                href="/home/tasklist"
                 className="text-blue-400 text-sm text-left mx-2"
                 transition={{ type: 'spring', stiffness: 400, damping: 17 }}
              >

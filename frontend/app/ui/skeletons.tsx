@@ -82,7 +82,7 @@ export function LatestInvoicesSkeleton() {
   );
 }
 
-export default function DashboardSkeleton() {
+export default function HomeSkeleton() {
   return (
     <>
       <div
