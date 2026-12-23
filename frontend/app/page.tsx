@@ -1,53 +1,100 @@
-import AcmeLogo from '@/app/ui/acme-logo';
-import { ArrowRightIcon } from '@heroicons/react/24/outline';
-import Link from 'next/link';
-import styles from '@/app/ui/home.module.css';
-import Image from 'next/image';
+// import { isValueExpired } from "next/dist/client/components/segment-cache/cache-map";
+// import { useForm } from "react-hook-form";
+// import * as z from "zod";
 
 
-export default function Page() {
-  return (
-    <main className="flex min-h-screen flex-col p-6">
-      <div className="flex h-20 shrink-0 items-end rounded-lg bg-blue-500 p-4 md:h-52">
-      </div>
-      <div className={styles.shape} >
-      </div>
-      <div className="flex h-20 shrink-0 items-end rounded-lg bg-blue-500 p-4 md:h-52">
-        <AcmeLogo />
-      </div>
-      <Image
-        src="/hero-desktop.png"
-        width={1000}
-        height={760}
-        className="hidden md:block"
-        alt="Screenshots of the dashboard project showing desktop version"
-      />
-      <Image
-        src="/hero-mobile.png"
-        width={560}
-        height={620}
-        className="block md:hidden"
-        alt="Screenshot of the dashboard project showing mobile version"
-      />
-      <div className="mt-4 flex grow flex-col gap-4 md:flex-row">
-        <div className="flex flex-col justify-center gap-6 rounded-lg bg-gray-50 px-6 py-10 md:w-2/5 md:px-20">
-          <div
-             className="relative w-0 h-0 border-l-[15px] border-r-[15px] border-b-[26px] border-l-transparent border-r-transparent border-b-black"
-            />
-          </div>
-          <Link
-            href="/login"
-            className="flex items-center gap-5 self-start rounded-lg bg-blue-500 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-400 md:text-base"
-          >
-            <span>Log in</span> <ArrowRightIcon className="w-5 md:w-6" />
-          </Link>
-        </div>
-        <div className="flex items-center justify-center p-6 md:w-3/5 md:px-28 md:py-12">
-         <div
-            className="relative w-0 h-0 border-l-[15px] border-r-[15px] border-b-[26px] border-l-transparent border-r-transparent border-b-black"
-          >
-          </div>
-      </div>
-    </main>
-  );
-}
+// type FormValues = {
+//   email: string
+// }
+
+//   const UserSchema = z.object({
+//       passwordCheck: z.any()
+//           .(3,"パスワードがあっていません。もう一度入力してください"),
+// });
+ 
+// // ② スキーマから型を生成
+// type IFormInput = z.infer<typeof UserSchema>
+
+
+// // ④ 入力検証に成功した場合の処理
+//   const handleSubmit: <IFormInput> = (data) => {
+//       console.log(data);
+//   };
+
+// export default function App() {
+//  const {
+//         register,
+//         handleSubmit,
+//         formState: { errors },
+//     } = useForm<IFormInput>({
+//         resolver: zodResolver(UserSchema),
+//     });
+
+//   return (
+//     <form
+//       handleSubmit={handleSubmit((data) => {
+//         console.log(data);
+//       })}
+//     >
+//       <input
+//         {...register("name", {
+//           required: "Name is required",
+//           minLength: { value: 2, message: "Min length is 2" },
+//         })}
+//       />
+//       <p>{errors.name?.message}</p>
+
+//       <input
+//         type="name"
+//         {...register("email", {
+//           required: "メールは必須です。",
+//           validate:(value) =>{
+//             if (! /^\S+@\S+\.\S+$/.test(value)) {
+//               return "メールの入力値に'@'や'.com'がありません";
+//             }
+//             return true;
+//           }
+//           },
+//         )}
+//       />
+//       <p>{typeof errors.email?.message === "string" ? errors.email.message : ""}</p>
+
+//       <input
+//         type="password"
+//         {...register("password", {
+//           required: "パスワードは必須です。",
+//           validate: (value) => {
+//             if (value.length < 8) {
+//               return "パスワードの長さは8文字以上である必要があります。";
+//             }
+//             if (!/^[a-zA-Z0-9]+$/.test(value)) {
+//               return "半角英数字以外の文字が含まれています。";
+//             }
+//             if (!/[A-Z]/.test(value)) {
+//               return "大文字の英字が含まれていません。";
+//             }
+//             if (!/[a-z]/.test(value)) {
+//               return "小文字の英字が含まれていません。";
+//             }
+//             if (!/[0-9]/.test(value)) {
+//               return "数字が含まれていません。";
+//             }
+//             return true;
+//           },
+//         })}
+//       />
+//       <p>{typeof errors.password?.message === "string" ? errors.password.message : ""}</p>
+
+//       <input
+//         type="passwordCheck"
+//         {...register("passwordChecker", {
+//           required:"パスワードを合わせてください"
+//           valueAsNumber: true,
+//         })}
+//       />
+//       <p>{errors.passwordChecker?.message}</p>
+
+//       <button type="submit">ログイン</button>
+//     </form>
+//   );
+// }

@@ -6,12 +6,13 @@ import {
 } from '@heroicons/react/24/outline';
 import { ArrowRightIcon } from '@heroicons/react/20/solid';
 import { Button } from './button';
+import { motion } from 'motion/react';
 
 export default function LoginForm() {
   return (
-    <form className="space-y-3">
+    <form className="space-y-3 min-h-screen items-center">
       <div className="flex-1 rounded-lg bg-gray-50 px-6 pb-4 pt-8">
-        <h1 className={`${lusitana.className} mb-3 text-2xl`}>
+        <h1 className={`${lusitana.className} mb-3 text-2xl min-h-screen`}>
           Please log in to continue.
         </h1>
         <div className="w-full">
@@ -55,9 +56,13 @@ export default function LoginForm() {
             </div>
           </div>
         </div>
-        <Button className="mt-4 w-full">
-          Log in <ArrowRightIcon className="ml-auto h-5 w-5 text-gray-50" />
-        </Button>
+        <motion.button 
+          type="submit"
+          transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+          className="text-white bg-violet-300"
+        >
+          Log in
+        </motion.button>
         <div className="flex h-8 items-end space-x-1">
           {/* Add form errors here */}
         </div>
