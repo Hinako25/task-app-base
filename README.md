@@ -1,4 +1,4 @@
-# task-app
+# task-app memo
 
 タスク管理アプリです。フロントエンド（Next.js）とバックエンド（Spring Boot + MySQL）で構成されています。
 
