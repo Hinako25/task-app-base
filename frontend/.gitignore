@@ -34,3 +34,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 環境変数ファイル
+.env
+.env.*
+
+# サンプルファイルは公開可能
+!.env.example
+
+#motin
+.motion
+
+#zod
+zod
+
+#React Hook

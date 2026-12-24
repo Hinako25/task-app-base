@@ -1,0 +1,21 @@
+# ===== 秘密情報（絶対にコミットしない） =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ===== ログ =====
+*.log
+
+# ===== 依存パッケージ・ビルド成果物 =====
+node_modules/
+backend/target/
+frontend/.next/
+*.class
+
+# ===== エディタ・ローカル設定 =====
+.vscode/
+.idea/
+.claude/settings.local.json
+.DS_Store

@@ -14,7 +14,7 @@ public class Task {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
 
     private String title;
     private LocalDate dueDate;
@@ -28,7 +28,7 @@ public class Task {
 
     // 既存のTaskServiceで使用するコンストラクタ
     public Task(
-        int id,
+        Integer id,
         String title,
         LocalDate dueDate,
         int durationMinutes,
@@ -43,11 +43,11 @@ public class Task {
         this.taskDetailsLink = taskDetailsLink;
     }
 
-    public int getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

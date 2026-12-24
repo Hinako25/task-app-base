@@ -37,7 +37,7 @@ public class TaskService {
         }
 
         // IDは自動採番
-        task.setId(0);
+        task.setId(null);
 
         // 新規タスクは未完了
         task.setCompleted(false);
